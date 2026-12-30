@@ -7,7 +7,7 @@ test("the menu opens a page and marks it as current", async ({
   page,
   isMobile,
 }) => {
-  await page.goto("/");
+  await page.goto("/contact");
   const menu = page.getByRole("button", { name: "Menu" });
   if (isMobile) await menu.click();
 

@@ -1,4 +1,8 @@
+<img src="brand/logo.svg" alt="" width="560">
+
 # WeraKit
+
+[![Support WeraKit on Ko-fi](https://ko-fi.com/img/githubbutton_sm.svg)](https://ko-fi.com/chrisppa)
 
 One starter for every new website.
 
@@ -29,6 +33,7 @@ Then it installs the libraries, saves the first commit and runs every check. To 
 - `starter/`: a real, working Next.js website. Every new project starts from it.
 - `variants/`: the files each type and backend adds on top. `cli/variants.mjs` lists the smaller changes.
 - `starter/AGENTS.md`: the rules. The part between the `wera:shared` markers is the same in every project.
+- `brand/`: the WeraKit logo and icon.
 - `cli/`: what `wera` does. It is downloaded fresh each time, so only `bin/wera.mjs` needs a new install when it changes.
 
 ## Change the starter
@@ -45,13 +50,14 @@ Then run `npm test` in the main folder to test the `wera` command. After changin
 
 ## Take part
 
-Read [CONTRIBUTING.md](CONTRIBUTING.md) to suggest a change, and [SECURITY.md](SECURITY.md) to report a security problem. If WeraKit saves you time, you can [support it on Ko-fi](https://ko-fi.com/chrisppa).
+Read [CONTRIBUTING.md](CONTRIBUTING.md) to suggest a change, and [SECURITY.md](SECURITY.md) to report a security problem.
 
 ## Licence
 
 WeraKit is under the [MIT licence](LICENSE). Sites you make with it are yours: you can keep them private, sell them, and leave out our licence notice.
 
-Two parts come from others and keep their own licences:
+Three parts come from others and keep their own licences:
 
 - the [Modern Web Guidance](https://github.com/GoogleChrome/modern-web-guidance) skill, Apache 2.0, in `starter/.agents/licenses/modern-web-guidance.txt`
+- the [Chelsea Market](https://fonts.google.com/specimen/Chelsea+Market) font, SIL Open Font License, in `starter/src/app/(welcome)/OFL.txt`
 - the [Public Sans](https://github.com/uswds/public-sans) font, SIL Open Font License, in `starter/src/app/fonts/OFL.txt`
