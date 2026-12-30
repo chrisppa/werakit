@@ -1,7 +1,7 @@
 {
   "name": "werakit",
   "version": "0.1.0",
-  "description": "One starter for every new website",
+  "description": "A Next.js starter with the boring parts already done",
   "license": "MIT",
   "private": true,
   "type": "module",

@@ -1,10 +1,12 @@
-<img src="brand/logo.svg" alt="" width="560">
+<h1><img src="brand/logo.svg" alt="WeraKit" width="560"></h1>
 
-# WeraKit
+**A Next.js starter with the boring parts already done.**
+
+![Next.js](https://img.shields.io/badge/Next.js-2f2723?logo=nextdotjs&logoColor=white) ![React](https://img.shields.io/badge/React-2f2723?logo=react&logoColor=white) ![TypeScript](https://img.shields.io/badge/TypeScript-2f2723?logo=typescript&logoColor=white) ![Tailwind CSS](https://img.shields.io/badge/Tailwind%20CSS-2f2723?logo=tailwindcss&logoColor=white) ![Vitest](https://img.shields.io/badge/Vitest-2f2723?logo=vitest&logoColor=white) ![Playwright](https://img.shields.io/badge/Playwright-2f2723)
+
+One command gives you a website or a dashboard with forms, modals, security headers, tests and accessibility checks in place. Bring your own backend, or use Next.js.
 
 [![Support WeraKit on Ko-fi](https://ko-fi.com/img/githubbutton_sm.svg)](https://ko-fi.com/chrisppa)
-
-One starter for every new website.
 
 ## Set up once per computer
 
