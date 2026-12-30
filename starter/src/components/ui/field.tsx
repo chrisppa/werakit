@@ -3,7 +3,13 @@
 import { useId, type ComponentProps, type ReactNode } from "react";
 import { cn } from "@/lib/cn";
 
-type FieldProps = { label: string; hint?: string; error?: string };
+type FieldProps = {
+  label: string;
+  hint?: string;
+  error?: string;
+  /** Turn off where "(optional)" makes no sense, such as a search box. */
+  showOptional?: boolean;
+};
 
 type ControlProps = {
   id: string;
@@ -18,6 +24,7 @@ function Field({
   label,
   hint,
   error,
+  showOptional = true,
   required,
   children,
 }: FieldProps & {
@@ -32,7 +39,7 @@ function Field({
     <div className="flex flex-col gap-1.5">
       <label htmlFor={id} className="self-start font-semibold">
         {label}
-        {!required && (
+        {!required && showOptional && (
           <span className="font-normal text-ink-muted"> (optional)</span>
         )}
       </label>
@@ -60,11 +67,18 @@ export function TextField({
   label,
   hint,
   error,
+  showOptional,
   className,
   ...props
 }: FieldProps & Omit<ComponentProps<"input">, "id">) {
   return (
-    <Field label={label} hint={hint} error={error} required={props.required}>
+    <Field
+      label={label}
+      hint={hint}
+      error={error}
+      showOptional={showOptional}
+      required={props.required}
+    >
       {(control) => (
         <input
           {...props}
@@ -80,11 +94,18 @@ export function TextAreaField({
   label,
   hint,
   error,
+  showOptional,
   className,
   ...props
 }: FieldProps & Omit<ComponentProps<"textarea">, "id">) {
   return (
-    <Field label={label} hint={hint} error={error} required={props.required}>
+    <Field
+      label={label}
+      hint={hint}
+      error={error}
+      showOptional={showOptional}
+      required={props.required}
+    >
       {(control) => (
         <textarea
           rows={5}
@@ -101,11 +122,18 @@ export function SelectField({
   label,
   hint,
   error,
+  showOptional,
   className,
   ...props
 }: FieldProps & Omit<ComponentProps<"select">, "id">) {
   return (
-    <Field label={label} hint={hint} error={error} required={props.required}>
+    <Field
+      label={label}
+      hint={hint}
+      error={error}
+      showOptional={showOptional}
+      required={props.required}
+    >
       {(control) => (
         <select
           {...props}

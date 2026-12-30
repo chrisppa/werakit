@@ -16,11 +16,18 @@ You need Node 24.15 or newer, Google Chrome for the browser tests, and access to
 wera new my-site
 ```
 
-It downloads the newest starter, names it, installs the libraries, saves the first commit and runs every check.
+It downloads the newest starter and asks:
+
+1. **Type:** a _website_ with public pages, or a _dashboard_ with a sidebar, tables and forms.
+2. **Backend:** _none yet_, a _Next.js API_ inside the project, or a _separate API_ such as Spring Boot or Quarkus.
+3. **Open source:** whether to add an MIT licence and contributor guides. Say no for a client's site.
+
+Then it installs the libraries, saves the first commit and runs every check. To skip the questions, use the options in `wera --help`.
 
 ## What is here
 
-- `starter/`: a real, working Next.js website. This is what every new project gets.
+- `starter/`: a real, working Next.js website. Every new project starts from it.
+- `variants/`: the files each type and backend adds on top. `cli/variants.mjs` lists the smaller changes.
 - `starter/AGENTS.md`: the rules. The part between the `wera:shared` markers is the same in every project.
 - `cli/`: what `wera` does. It is downloaded fresh each time, so only `bin/wera.mjs` needs a new install when it changes.
 
@@ -34,7 +41,7 @@ npm run dev
 npm run check
 ```
 
-Then run `npm test` in the main folder to test the `wera` command.
+Then run `npm test` in the main folder to test the `wera` command. After changing `variants/`, create a project of that kind with `wera new`, because the files only work together with the starter. GitHub checks all six combinations on every pull request.
 
 ## Take part
 

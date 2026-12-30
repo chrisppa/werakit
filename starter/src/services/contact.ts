@@ -9,7 +9,8 @@ export const contactMessage = z.object({
 
 export type ContactMessage = z.infer<typeof contactMessage>;
 
-type SendResult = { sent: true } | { sent: false; reason: "not-connected" };
+type SendResult =
+  { sent: true } | { sent: false; reason: "not-connected" | "unavailable" };
 
 /** Delivers a message from the contact form. */
 // TODO: send the message to the backend or an email service, then return { sent: true }.

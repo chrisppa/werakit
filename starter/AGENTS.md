@@ -16,6 +16,7 @@
 - `src/components/ui`: shared parts with no business meaning (button, field, modal, toast).
 - `src/components/layout`: header, footer and navigation.
 - `src/services`: the only place that gets or sends data. Pages and components call a service, never `fetch` or a database.
+- `src/app/api`: addresses that other programs call. Each one checks its input, then calls a service.
 - `src/hooks`, `src/lib`, `src/types`: shared hooks, helpers and types.
 - `tests`: unit tests. `e2e`: browser and accessibility tests.
 
