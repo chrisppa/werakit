@@ -1,0 +1,19 @@
+{
+  "name": "werakit",
+  "version": "0.1.0",
+  "description": "One starter for every new website",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=24.15.0"
+  },
+  "bin": {
+    "wera": "bin/wera.mjs"
+  },
+  "files": [
+    "bin"
+  ],
+  "scripts": {
+    "test": "node --test tests/*.test.mjs"
+  }
+}
