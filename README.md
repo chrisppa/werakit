@@ -36,6 +36,7 @@ Then it installs the libraries, saves the first commit and runs every check. To 
 - `variants/`: the files each type and backend adds on top. `cli/variants.mjs` lists the smaller changes.
 - `starter/AGENTS.md`: the rules. The part between the `wera:shared` markers is the same in every project.
 - `brand/`: the WeraKit logo and icon.
+- `scripts/weekly.mjs`: the weekly update.
 - `cli/`: what `wera` does. It is downloaded fresh each time, so only `bin/wera.mjs` needs a new install when it changes.
 
 ## Change the starter
@@ -49,6 +50,20 @@ npm run check
 ```
 
 Then run `npm test` in the main folder to test the `wera` command. After changing `variants/`, create a project of that kind with `wera new`, because the files only work together with the starter. GitHub checks all six combinations on every pull request.
+
+## Update it every week
+
+```bash
+npm run weekly
+```
+
+Run it in the main folder. It takes about 5 minutes, or 15 when something breaks, and works in a temporary copy, so your own files are not touched.
+
+1. It finds newer libraries and updates the `modern-web-guidance` skill. A library release has to be 7 days old first, in case a bad one is withdrawn.
+2. It creates all six kinds of project and runs every check on each.
+3. It opens one pull request. A library that breaks something stays on its old version and is named there. Big jumps, such as 4 to 5, are only listed, because they need a person to decide.
+
+`npm run weekly -- --dry-run` only lists what is new. `--no-pr` leaves the result on a branch on your computer.
 
 ## Take part
 
