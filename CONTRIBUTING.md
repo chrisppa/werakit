@@ -22,7 +22,8 @@ cp .env.example .env.local
 npm run dev
 ```
 
-- `starter/` is the website that every new project gets.
+- `starter/` is the website that every new project starts from.
+- `variants/` holds the files that each type and backend adds on top.
 - `cli/` and `bin/` are the `wera` command.
 
 ## Make a change

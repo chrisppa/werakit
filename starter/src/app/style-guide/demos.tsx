@@ -71,7 +71,7 @@ export function StyleGuideDemos() {
             <>
               <Button
                 variant="secondary"
-                autoFocus
+                data-autofocus
                 onClick={() => setOpen(false)}
               >
                 Keep page

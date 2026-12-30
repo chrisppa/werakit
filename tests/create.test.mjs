@@ -12,6 +12,7 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { after, before, test } from "node:test";
 import { createProject, nameProblem, titleFrom } from "../cli/create.mjs";
+import { backends, types } from "../cli/variants.mjs";
 
 const wera = join(import.meta.dirname, "../bin/wera.mjs");
 let parent;
@@ -84,5 +85,80 @@ test("a bad command explains itself and fails", () => {
     });
     assert.equal(status, 1);
     assert.match(stderr, /wera new <name>/);
+  }
+});
+
+test("every type works with every backend", () => {
+  for (const type of Object.keys(types)) {
+    for (const backend of Object.keys(backends)) {
+      const name = `${type}-${backend}`;
+      const made = join(parent, name);
+      createProject({ name, folder: made, type, backend });
+      const has = (file) => existsSync(join(made, file));
+
+      assert.deepEqual(
+        JSON.parse(readFileSync(join(made, "package.json"), "utf8")).wera,
+        { type, backend },
+      );
+      assert.equal(has("src/services/tasks.ts"), type === "dashboard", name);
+      assert.equal(has("src/services/contact.ts"), type === "website", name);
+      assert.equal(has("src/lib/http.ts"), backend === "next-api", name);
+      assert.equal(has("src/lib/api-client.ts"), backend === "separate-api");
+      assert.equal(has("docs/backend.md"), backend !== "none", name);
+      assert.equal(
+        readFileSync(join(made, ".env.local"), "utf8").includes("API_URL="),
+        backend === "separate-api",
+      );
+    }
+  }
+});
+
+test("licence files are added only when asked, with the owner's details", () => {
+  assert.ok(!existsSync(join(folder, "LICENSE")));
+
+  const made = join(parent, "shared-tool");
+  createProject({
+    name: "shared-tool",
+    folder: made,
+    openSource: { owner: "Ada $& Co", email: "ada@example.com", kofi: "ada" },
+  });
+  const text = (file) => readFileSync(join(made, file), "utf8");
+
+  assert.match(text("LICENSE"), /^Copyright \(c\) \d{4} Ada \$& Co$/m);
+  assert.match(text("SECURITY.md"), /mailto:ada@example\.com/);
+  assert.match(text("CODE_OF_CONDUCT.md"), /mailto:ada@example\.com/);
+  assert.equal(text(".github/FUNDING.yml"), "ko_fi: ada\n");
+  assert.equal(JSON.parse(text("package.json")).license, "MIT");
+
+  for (const entry of readdirSync(made, {
+    recursive: true,
+    withFileTypes: true,
+  })) {
+    if (!entry.isFile() || !/\.(md|yml)$|^LICENSE$/.test(entry.name)) continue;
+    const file = join(entry.parentPath, entry.name);
+    if (file.includes(".agents")) continue;
+    assert.doesNotMatch(
+      readFileSync(file, "utf8"),
+      /chrisppa|\{\{\w+\}\}/i,
+      file,
+    );
+  }
+});
+
+test("options that don't exist are refused before anything is created", () => {
+  for (const args of [
+    ["--type", "blog"],
+    ["--backend", "php"],
+    ["--open-source", "--owner", "Ada", "--email", "nope"],
+  ]) {
+    const { status } = spawnSync(
+      process.execPath,
+      [wera, "new", "x", ...args],
+      {
+        cwd: parent,
+      },
+    );
+    assert.equal(status, 1);
+    assert.ok(!existsSync(join(parent, "x")));
   }
 });

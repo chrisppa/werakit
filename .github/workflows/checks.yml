@@ -27,10 +27,31 @@ jobs:
           node-version-file: starter/.nvmrc
       - run: npm test
 
-  starter:
-    name: The starter website
+  projects:
+    name: ${{ matrix.type }}, ${{ matrix.backend }}
     runs-on: ubuntu-latest
     timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        type: [website, dashboard]
+        backend: [none, next-api, separate-api]
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version-file: starter/.nvmrc
+          cache: npm
+          cache-dependency-path: starter/package-lock.json
+      - run: node "$GITHUB_WORKSPACE/bin/wera.mjs" new test-site --type ${{ matrix.type }} --backend ${{ matrix.backend }}
+        working-directory: ${{ runner.temp }}
+
+  packages:
+    name: Package security
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
     defaults:
       run:
         working-directory: starter
@@ -41,8 +62,4 @@ jobs:
       - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version-file: starter/.nvmrc
-          cache: npm
-          cache-dependency-path: starter/package-lock.json
-      - run: npm ci
       - run: npm audit --audit-level=high
-      - run: npm run check

@@ -10,6 +10,12 @@ import type { FormState } from "@/types/form-state";
 
 export type ContactFormState = FormState<keyof ContactMessage>;
 
+const notSent = {
+  "not-connected":
+    "Your message was not sent, because this form isn't set up yet.",
+  unavailable: "Your message was not sent. Try again in a few minutes.",
+};
+
 export async function submitContactForm(
   _previous: ContactFormState,
   form: FormData,
@@ -39,6 +45,6 @@ export async function submitContactForm(
   return {
     status: "failed",
     values,
-    message: "Your message was not sent, because this form isn't set up yet.",
+    message: notSent[result.reason],
   };
 }
