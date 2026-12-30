@@ -15,6 +15,7 @@
     "bin"
   ],
   "scripts": {
-    "test": "node --test tests/*.test.mjs"
+    "test": "node --test tests/*.test.mjs",
+    "weekly": "node scripts/weekly.mjs"
   }
 }
