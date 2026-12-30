@@ -18,7 +18,7 @@ const lettering = localFont({
 });
 
 export const metadata: Metadata = {
-  title: { absolute: `Start ${siteConfig.name}` },
+  title: { absolute: "Welcome to WeraKit" },
   robots: { index: false },
 };
 
