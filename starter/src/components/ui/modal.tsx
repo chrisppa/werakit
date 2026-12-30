@@ -17,6 +17,7 @@ type ModalProps = {
   closeOnOutsideClick?: boolean;
   /** Buttons along the bottom, main action last. */
   footer?: ReactNode;
+  /** Focus starts on the element marked `data-autofocus`: the first field, or the safe choice. */
   children: ReactNode;
 };
 
@@ -43,8 +44,12 @@ export function Modal({
   const titleId = useId();
 
   useEffect(() => {
-    if (open) dialog.current?.showModal();
-    else dialog.current?.close();
+    if (!open) {
+      dialog.current?.close();
+      return;
+    }
+    dialog.current?.showModal();
+    dialog.current?.querySelector<HTMLElement>("[data-autofocus]")?.focus();
   }, [open]);
 
   return (
