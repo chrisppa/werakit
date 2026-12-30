@@ -4,7 +4,7 @@ export const waitDays = 7;
 const families = [
   ["next", "eslint-config-next"],
   ["react", "react-dom"],
-  ["tailwindcss", "@tailwindcss/turbopack"],
+  ["tailwindcss", "@tailwindcss/turbopack", "@tailwindcss/postcss"],
 ];
 
 const numbers = (version) => version.split(".").map(Number);
@@ -21,11 +21,20 @@ const line = (version) => {
   return major ? `${major}` : `0.${minor}`;
 };
 
-/** Reads an exact version such as "1.2.3" or "npm:real-name@1.2.3". Ranges give nothing. */
-export function readSpec(name, spec) {
-  const [, prefix = "", alias, version] =
-    spec.match(/^(npm:(.+)@)?(\d+\.\d+\.\d+)$/) ?? [];
-  return version && { name, packageName: alias ?? name, prefix, version };
+/**
+ * Reads a library from package.json, such as "1.2.3", "^4" or "npm:real-name@1.2.3".
+ * Other kinds, such as a folder or a Git address, give nothing.
+ */
+export function readSpec(name, spec, installed) {
+  const [, start, alias, range] =
+    spec.match(/^((?:npm:(.+)@)?)([\^~]?)\d+(?:\.\d+){0,2}$/) ?? [];
+  if (start === undefined || !/^\d+\.\d+\.\d+$/.test(installed)) return;
+  return {
+    name,
+    packageName: alias ?? name,
+    prefix: start + range,
+    version: installed,
+  };
 }
 
 const nameFromPath = (path) => path.split("node_modules/").at(-1);
@@ -39,10 +48,12 @@ export const wentBack = (before, after) =>
     })
     .map(([path]) => nameFromPath(path));
 
-/** Groups the exact versions in a package.json into what has to move together. */
-export function libraryGroups({ dependencies, devDependencies }) {
+/** Groups a project's libraries into what has to move together. */
+export function libraryGroups({ dependencies, devDependencies }, { packages }) {
   const libraries = Object.entries({ ...dependencies, ...devDependencies })
-    .map(([name, spec]) => readSpec(name, spec))
+    .map(([name, spec]) =>
+      readSpec(name, spec, packages[`node_modules/${name}`]?.version),
+    )
     .filter(Boolean);
   const familyOf = (name) => families.find((names) => names.includes(name));
   return Object.values(
@@ -76,7 +87,11 @@ export function chooseVersions(group, trusted) {
   const current = line(group[0].version);
   return {
     update: newer.find((version) => line(version) === current),
-    bigJump: newer.find((version) => line(version) !== current),
+    // These follow the Node version the project runs on, not the newest one.
+    bigJump:
+      group[0].name === "@types/node"
+        ? undefined
+        : newer.find((version) => line(version) !== current),
   };
 }
 

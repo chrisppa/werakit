@@ -16,7 +16,7 @@ const published = (versions, latest) => ({
   "dist-tags": { latest },
 });
 const choose = (current, trusted) =>
-  chooseVersions([readSpec("some-library", current)], [trusted]);
+  chooseVersions([readSpec("some-library", current, current)], [trusted]);
 
 test("a release waits seven days", () => {
   const library = published(
@@ -64,10 +64,16 @@ test("nothing newer means no update, even when ours is still under a week old", 
 });
 
 test("libraries released together move to a version they all have", () => {
-  const [react] = libraryGroups({
-    dependencies: { react: "19.3.1", "react-dom": "19.3.1" },
-    devDependencies: {},
-  });
+  const installed = { version: "19.3.1" };
+  const [react] = libraryGroups(
+    { dependencies: { react: "19.3.1", "react-dom": "^19" } },
+    {
+      packages: {
+        "node_modules/react": installed,
+        "node_modules/react-dom": installed,
+      },
+    },
+  );
   assert.equal(react.length, 2);
   const { update } = chooseVersions(react, [
     ["19.3.3", "19.3.2", "19.3.1"],
@@ -76,17 +82,29 @@ test("libraries released together move to a version they all have", () => {
   assert.equal(update, "19.3.2");
 });
 
-test("renamed packages are looked up by their real name, and ranges are left to npm", () => {
-  assert.deepEqual(
-    readSpec("typescript", "npm:@typescript/typescript6@6.0.2"),
-    {
-      name: "typescript",
-      packageName: "@typescript/typescript6",
-      prefix: "npm:@typescript/typescript6@",
-      version: "6.0.2",
-    },
-  );
-  assert.equal(readSpec("@types/node", "^24"), undefined);
+test("renamed packages are looked up by their real name", () => {
+  const spec = "npm:@typescript/typescript6@6.0.2";
+  assert.deepEqual(readSpec("typescript", spec, "6.0.2"), {
+    name: "typescript",
+    packageName: "@typescript/typescript6",
+    prefix: "npm:@typescript/typescript6@",
+    version: "6.0.2",
+  });
+});
+
+test("a range keeps its style and starts from what is installed", () => {
+  const { prefix, version } = readSpec("tailwindcss", "^4", "4.3.0");
+  assert.deepEqual([prefix, version], ["^", "4.3.0"]);
+  assert.equal(readSpec("mine", "file:../mine", "1.0.0"), undefined);
+  assert.equal(readSpec("missing", "^1.0.0", undefined), undefined);
+});
+
+test("Node's types follow the Node version, so a newer one is not suggested", () => {
+  const types = readSpec("@types/node", "^24", "24.19.5");
+  assert.deepEqual(chooseVersions([types], [["26.6.12", "24.20.0"]]), {
+    update: "24.20.0",
+    bigJump: undefined,
+  });
 });
 
 test("only the updates that break something are held back", async () => {

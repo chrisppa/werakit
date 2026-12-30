@@ -51,7 +51,19 @@ npm run check
 
 Then run `npm test` in the main folder to test the `wera` command. After changing `variants/`, create a project of that kind with `wera new`, because the files only work together with the starter. GitHub checks all six combinations on every pull request.
 
-## Update it every week
+## Update a project
+
+Inside any Next.js project that uses npm and Git, including one that did not start from WeraKit:
+
+```bash
+wera update
+```
+
+It updates the libraries, the skills and the shared rules in `AGENTS.md`, then runs the project's checks. A library that breaks something stays on its old version. The result is on a new branch for you to try, and pages and components are never changed. Add `--pr` to open a pull request too, or `--dry-run` to only list what is new.
+
+A project without tests is only checked for building, types and lint, so look through its pages before merging.
+
+## Update WeraKit every week
 
 ```bash
 npm run weekly

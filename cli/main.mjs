@@ -4,6 +4,7 @@ import { resolve } from "node:path";
 import { createInterface } from "node:readline/promises";
 import { parseArgs } from "node:util";
 import { createProject, nameProblem } from "./create.mjs";
+import { updateProject } from "./update.mjs";
 import { backends, types } from "./variants.mjs";
 
 const help = `WeraKit
@@ -17,7 +18,14 @@ const help = `WeraKit
   --owner           Who holds the licence
   --email           Where people report problems
   --kofi            Your Ko-fi name, for the Sponsor button
-  --no-checks       Do not run the checks`;
+  --no-checks       Do not run the checks
+
+  wera update       Update the project you are in: libraries, skills and shared rules.
+                    It works on a new branch and never changes pages or components.
+
+  --dry-run         Only list what is new
+  --base            The branch to start from (develop, dev or the main branch)
+  --pr              Open a pull request when it passes`;
 
 const firstCommit = "chore: start from werakit";
 
@@ -179,6 +187,9 @@ try {
       email: { type: "string" },
       kofi: { type: "string" },
       checks: { type: "boolean", default: true },
+      "dry-run": { type: "boolean" },
+      base: { type: "string" },
+      pr: { type: "boolean" },
       help: { type: "boolean", short: "h" },
     },
   });
@@ -191,4 +202,10 @@ const [command, name, ...extra] = input.positionals;
 if (input.values.help || !command) console.log(help);
 else if (command === "new" && !extra.length)
   await newProject(name, input.values);
-else fail(help);
+else if (command === "update" && !name) {
+  try {
+    await updateProject(process.cwd(), input.values);
+  } catch (error) {
+    fail(`\n${error.message}`);
+  }
+} else fail(help);
