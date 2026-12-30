@@ -1,0 +1,49 @@
+name: Bug report
+description: Something in the wera command or the starter does not work
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: For a security problem, do not use this form. [Report it privately](https://github.com/chrisppa/werakit/security/policy).
+  - type: dropdown
+    id: area
+    attributes:
+      label: Where is the problem?
+      options:
+        - The wera command
+        - The starter website
+        - The checks or tests
+        - The documentation
+    validations:
+      required: true
+  - type: textarea
+    id: problem
+    attributes:
+      label: What happened, and what did you expect?
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to see it
+      description: Start from a new site made with `wera new`, if you can.
+      placeholder: |
+        1. Run wera new test-site
+        2. Open /contact
+        3. ...
+    validations:
+      required: true
+  - type: textarea
+    id: output
+    attributes:
+      label: Error message
+      description: Paste the text rather than a picture. Remove any passwords or keys first.
+      render: shell
+  - type: input
+    id: versions
+    attributes:
+      label: Your versions
+      description: Node (`node -v`), your operating system, and the browser if it is about a page.
+      placeholder: Node 24.16.0, Ubuntu 24.04, Chrome 143
+    validations:
+      required: true
