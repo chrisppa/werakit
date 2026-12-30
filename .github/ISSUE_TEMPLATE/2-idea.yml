@@ -1,0 +1,29 @@
+name: Idea
+description: Suggest something to add or improve
+labels: [enhancement]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: What is hard or missing today?
+    validations:
+      required: true
+  - type: textarea
+    id: idea
+    attributes:
+      label: What would you like to happen?
+    validations:
+      required: true
+  - type: textarea
+    id: reach
+    attributes:
+      label: Would most websites need it?
+      description: The starter holds only the parts that most sites use.
+    validations:
+      required: true
+  - type: checkboxes
+    id: help
+    attributes:
+      label: Would you like to help?
+      options:
+        - label: I can open a pull request for this

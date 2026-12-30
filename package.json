@@ -2,6 +2,7 @@
   "name": "werakit",
   "version": "0.1.0",
   "description": "One starter for every new website",
+  "license": "MIT",
   "private": true,
   "type": "module",
   "engines": {
