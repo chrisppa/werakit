@@ -1,0 +1,117 @@
+.paper {
+  --paper: #f6ecd9;
+  --ink: #2f2723;
+  --ink-soft: #5d5048;
+  --ochre: #d99a34;
+
+  flex: 1;
+  background: var(--paper);
+  color: var(--ink);
+}
+
+.paper :is(h1, h2, h3) {
+  font-family: var(--welcome-lettering), sans-serif;
+  font-weight: 400;
+}
+
+.sheet {
+  max-inline-size: 68rem;
+  margin-inline: auto;
+  padding: clamp(2rem, 5vw, 4.5rem) clamp(1.25rem, 4vw, 2.5rem) 2rem;
+}
+
+.intro {
+  display: grid;
+  gap: 1rem 3rem;
+  align-items: center;
+}
+
+.intro h1 {
+  font-size: clamp(2.25rem, 1.5rem + 3.4vw, 4rem);
+  line-height: 1.08;
+}
+
+.intro p {
+  margin-block-start: 1.25rem;
+  max-inline-size: 32rem;
+  font-size: 1.1875rem;
+}
+
+.child {
+  inline-size: min(100%, 26rem);
+  block-size: auto;
+}
+
+.links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 1.75rem;
+  margin-block-start: 1.5rem;
+}
+
+.links a {
+  display: inline-flex;
+  align-items: center;
+  min-block-size: 2.75rem;
+  font-weight: 600;
+  text-decoration: underline var(--ochre) 0.1875rem;
+  text-underline-offset: 0.375rem;
+}
+
+.links a:hover {
+  text-decoration-color: var(--ink);
+}
+
+.paper a:focus-visible {
+  outline-color: var(--ink);
+}
+
+.sheet h2 {
+  margin-block-start: clamp(2.5rem, 6vw, 4rem);
+  font-size: 1.875rem;
+}
+
+.steps {
+  display: grid;
+  margin-block-start: 1rem;
+  column-gap: 3rem;
+}
+
+.steps li {
+  display: grid;
+  grid-template-columns: 5rem minmax(0, 1fr);
+  gap: 1.25rem;
+  align-items: center;
+  padding-block: 1.25rem;
+  border-block-start: 1.5px solid rgb(47 39 35 / 0.25);
+}
+
+.steps img {
+  inline-size: 5rem;
+  block-size: auto;
+}
+
+.steps h3 {
+  font-size: 1.25rem;
+}
+
+.steps code {
+  color: var(--ink-soft);
+  font-size: 0.9375rem;
+  overflow-wrap: anywhere;
+}
+
+.madeWith {
+  margin-block-start: 2.5rem;
+  color: var(--ink-soft);
+}
+
+@media (width >= 48rem) {
+  .intro {
+    grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+  }
+
+  .steps {
+    grid-template-columns: 1fr 1fr;
+  }
+}

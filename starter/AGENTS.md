@@ -67,4 +67,5 @@ They are in `.agents/skills/`, linked for Claude Code in `.claude/skills/`.
 # This project
 
 - **What it is:** describe the site and who uses it.
+- **Welcome page:** `src/app/(welcome)` is only a greeting with its own look. Do not copy its style. Remove it as the README says when the real home page starts, then delete this line.
 - **Brand:** colours in `src/app/globals.css`, fonts in `src/lib/fonts.ts`, name and pages in `src/lib/site.ts`.

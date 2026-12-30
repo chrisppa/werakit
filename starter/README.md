@@ -17,7 +17,8 @@ Then open http://localhost:3000. The shared parts are at http://localhost:3000/s
 3. **Fonts:** `src/lib/fonts.ts`
 4. **Icon:** `src/app/icon.svg`
 5. **Contact form:** connect it in `src/services/contact.ts`. Until then it tells visitors that the message was not sent.
-6. **This project's rules:** the "This project" part of `AGENTS.md`
+6. **Home page:** delete the `src/app/(welcome)` folder and `tests/go-live-warning.test.ts`, then rename `src/app/(site)/home.tsx` to `page.tsx`.
+7. **This project's rules:** the "This project" part of `AGENTS.md`
 
 ## Commands
 

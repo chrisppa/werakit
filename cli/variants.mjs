@@ -14,6 +14,8 @@ export const changes = {
   dashboard: {
     remove: [
       "src/app/(site)",
+      "src/app/(welcome)",
+      "tests/go-live-warning.test.ts",
       "src/app/sitemap.ts",
       "src/components/layout/site-footer.tsx",
       "src/services/contact.ts",
@@ -21,6 +23,17 @@ export const changes = {
       "e2e/site.spec.ts",
     ],
     replace: [
+      ["README.md", "description, email and pages", "description and pages"],
+      [
+        "README.md",
+        "6. **Home page:** delete the `src/app/(welcome)` folder and `tests/go-live-warning.test.ts`, then rename `src/app/(site)/home.tsx` to `page.tsx`.\n7.",
+        "6.",
+      ],
+      [
+        "AGENTS.md",
+        "- **Welcome page:** `src/app/(welcome)` is only a greeting with its own look. Do not copy its style. Remove it as the README says when the real home page starts, then delete this line.\n",
+        "",
+      ],
       [
         "README.md",
         "**Contact form:** connect it in `src/services/contact.ts`. Until then it tells visitors that the message was not sent.",
