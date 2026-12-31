@@ -1,4 +1,4 @@
-<h1><img src="brand/logo.svg" alt="WeraKit" width="560"></h1>
+<h1><img src="https://raw.githubusercontent.com/chrisppa/werakit/main/brand/logo.svg" alt="WeraKit" width="560"></h1>
 
 **A Next.js starter with the boring parts already done.**
 
@@ -11,10 +11,10 @@ One command gives you a website or a dashboard with forms, modals, security head
 ## Set up once per computer
 
 ```bash
-npm install -g github:chrisppa/werakit
+npm install -g werakit
 ```
 
-You need Node 24.15 or newer, Google Chrome for the browser tests, and access to this repo.
+You need Node 24.15 or newer, Git, and Google Chrome for the browser tests. To try it without installing, run `npx werakit new my-site`.
 
 ## Start a website
 
