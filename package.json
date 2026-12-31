@@ -3,7 +3,22 @@
   "version": "0.1.0",
   "description": "A Next.js starter with the boring parts already done",
   "license": "MIT",
-  "private": true,
+  "author": "chrisppa",
+  "homepage": "https://github.com/chrisppa/werakit#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/chrisppa/werakit.git"
+  },
+  "bugs": "https://github.com/chrisppa/werakit/issues",
+  "funding": "https://ko-fi.com/chrisppa",
+  "keywords": [
+    "nextjs",
+    "starter",
+    "template",
+    "scaffold",
+    "tailwindcss",
+    "typescript"
+  ],
   "type": "module",
   "engines": {
     "node": ">=24.15.0"

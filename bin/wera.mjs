@@ -23,7 +23,7 @@ if (existsSync(join(checkout, "starter"))) {
     console.log("Getting the newest WeraKit…");
     if (run("git", ["clone", "--quiet", "--depth=1", repository, download])) {
       console.error(
-        "Couldn't download WeraKit. Check your internet connection, and that this computer is signed in to GitHub (gh auth login).",
+        "Couldn't download WeraKit. Check your internet connection, and that Git is installed.",
       );
       process.exitCode = 1;
     } else {
